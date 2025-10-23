@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Mensagem Para Você</title>
+    <!-- Carrega o Tailwind CSS para estilos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importa fontes românticas do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Define a fonte padrão e a fonte "cursiva" para títulos românticos */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+    </style>
+</head>
+<body class="bg-rose-50 text-gray-800 min-h-screen flex items-center justify-center p-6">
+
+    <!-- Container Principal (parece um cartão) -->
+    <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl max-w-lg w-full text-center transition-all duration-700" id="card">
+
+        <!-- Seção 1: O "Envelope" (Visível no início) -->
+        <div id="envelope">
+            <!-- Ícone de coração -->
+            <svg class="w-16 h-16 text-red-500 mx-auto animate-pulse" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+            
+            <h2 class="text-3xl font-bold text-rose-700 mt-6 cursive">Para a mulher da minha vida</h2>
+            <p class="mt-4 text-lg text-gray-600">Eu tenho uma mensagem muito especial para você...</p>
+            
+            <!-- Botão para abrir a carta -->
+            <button id="openButton" class="mt-8 bg-red-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-red-600 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-75">
+                Clique para abrir
+            </button>
+        </div>
+
+        <!-- Seção 2: A "Carta" (Oculta no início) -->
+        <div id="letter" class="hidden opacity-0 transition-opacity duration-1000">
+            <h1 class="text-5xl cursive text-red-600 mb-6">Minha querida,</h1>
+            
+            <!-- Edite esta mensagem principal -->
+            <p class="text-lg leading-relaxed mb-6">
+                Eu só queria tirar um momento para te lembrar o quanto eu te amo. Você é minha inspiração, minha parceira e meu tudo. Cada dia ao seu lado é um presente maravilhoso.
+            </p>
+            
+            <h3 class="text-2xl font-semibold text-rose-700 mb-5">Algumas razões (de milhões) pelas quais eu te amo:</h3>
+            
+            <!-- A lista de razões será preenchida pelo JavaScript -->
+            <ul id="reasonsList" class="text-left space-y-3">
+                <!-- Items aparecerão aqui -->
+            </ul>
+            
+            <!-- Edite esta mensagem de encerramento -->
+            <p class="mt-8 text-4xl cursive text-red-600">
+                Com todo o meu amor,
+            </p>
+            <p class="text-2xl cursive text-gray-700">
+                Sempre seu.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Lógica do Web App ---
+
+        // Edite esta lista para personalizar as razões
+        const reasons = [
+            "Seu sorriso que ilumina meu dia.",
+            "Sua força e sua bondade.",
+            "O jeito que você cuida de nós.",
+            "Como você me faz rir.",
+            "Por ser você, simplesmente perfeita para mim."
+        ];
+
+        // Pega os elementos da página
+        const openButton = document.getElementById('openButton');
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+        const reasonsList = document.getElementById('reasonsList');
+        const card = document.getElementById('card');
+
+        // Função para mostrar as razões, uma por uma
+        function showReasons() {
+            reasons.forEach((reason, index) => {
+                // Cria um atraso para cada item da lista
+                setTimeout(() => {
+                    const li = document.createElement('li');
+                    li.className = 'text-lg opacity-0 transition-opacity duration-1000 flex items-start';
+                    
+                    // Ícone de coração para cada item
+                    const heartIcon = `
+                        <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+                        </svg>
+                    `;
+                    
+                    li.innerHTML = `${heartIcon}<span>${reason}</span>`;
+                    reasonsList.appendChild(li);
+
+                    // Força o navegador a aplicar o estilo 'opacity-0' antes de removê-lo
+                    setTimeout(() => {
+                        li.classList.remove('opacity-0');
+                    }, 50);
+
+                }, index * 1500); // Aumenta o atraso para cada item (1.5 segundos)
+            });
+        }
+
+        // Adiciona o evento de clique ao botão
+        openButton.addEventListener('click', () => {
+            // Adiciona uma animação de "sumiço" ao envelope
+            envelope.classList.add('opacity-0', 'transform', 'scale-90');
+            card.classList.add('transition-all', 'duration-500'); // Garante que o cartão se ajuste suavemente
+
+            // Espera a animação do envelope terminar
+            setTimeout(() => {
+                // Esconde o envelope
+                envelope.classList.add('hidden');
+                
+                // Mostra a carta
+                letter.classList.remove('hidden');
+
+                // Força o navegador a aplicar o 'hidden' antes de começar a animação de 'fade-in'
+                setTimeout(() => {
+                    letter.classList.remove('opacity-0');
+                    // Inicia a exibição das razões
+                    showReasons();
+                }, 50); // Um pequeno atraso é suficiente
+
+            }, 500); // 500ms (duração da animação do envelope)
+        });
+
+    </script>
+</body>
+</html>
